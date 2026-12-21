@@ -1,0 +1,3 @@
+# Dependensi utama (opsional, untuk tampilan modern)
+# Catatan: tkinter dan sqlite3 sudah merupakan modul bawaan Python (standard library).
+customtkinter>=5.2.0
