@@ -1,31 +1,23 @@
 """
 main.py
-Entry point aplikasi CRUD JajanRia (Tugas Alpro Python).
-Mencoba menjalankan antarmuka modern CustomTkinter (ui_ctk.py);
-jika belum terpasang atau gagal inisialisasi, otomatis fallback ke Tkinter (ui_tk.py).
+Entry point aplikasi CRUD JajanRia.
 """
 
 from __future__ import annotations
 
-from database import JajanRiaDatabase
+from storage_mysql import JajanRiaStorage
 
 
 def main() -> None:
-    db = JajanRiaDatabase()
-    print("[INFO] Database SQLite JajanRia siap digunakan.")
+    storage = JajanRiaStorage()
 
     try:
-        import customtkinter  # noqa: F401
-        from ui_ctk import run_app as run_ctk_app
+        import customtkinter
+        from ui_ctk import run_app
+    except ImportError:
+        from ui_tk import run_app
 
-        print("[MODE AKTIF] CustomTkinter — Tema Hijau-Putih JajanRia (ui_ctk.py)")
-        run_ctk_app(db)
-    except (ImportError, Exception) as exc:
-        print(f"[FALLBACK] CustomTkinter tidak tersedia/gagal dimuat ({exc}).")
-        print("[MODE AKTIF] Tkinter + ttk Fallback — Tema Hijau-Putih JajanRia (ui_tk.py)")
-        from ui_tk import run_app as run_tk_app
-
-        run_tk_app(db)
+    run_app(storage)
 
 
 if __name__ == "__main__":

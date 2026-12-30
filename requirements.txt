@@ -1,3 +1,4 @@
 # Dependensi utama (opsional, untuk tampilan modern)
-# Catatan: tkinter dan sqlite3 sudah merupakan modul bawaan Python (standard library).
+# Catatan: tkinter dan json sudah merupakan modul bawaan Python (standard library).
 customtkinter>=5.2.0
+mysql-connector-python>=9.0.0
